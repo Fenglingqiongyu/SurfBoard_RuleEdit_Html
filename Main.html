@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON `SurfBoard 规则编辑器 </title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f4f7f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1a2a45;
+            margin-bottom: 2rem;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        textarea, select, input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        button {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 0 0.5rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .preview-container {
+            margin-top: 2rem;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1a2a45;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+        #preview-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding-top: 1rem;
+        }
+        .preview-item {
+            background-color: #e9ecef;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        .message {
+            color: #dc3545;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            text-align: center;
+            min-height: 1.2em;
+        }
+        .delete-icon {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .preview-item:hover .delete-icon {
+            opacity: 1;
+        }
+        .add-single-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .add-single-container input {
+            flex-grow: 1;
+        }
+        .add-single-container button {
+            flex-shrink: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JSON `package_name` 编辑器</h1>
+	<text>Thanks To Gemini </text>
+
+    <div class="input-group">
+        <label for="mode-select">模式选择</label>
+        <select id="mode-select">
+            <option value="disallowed">黑名单 (disallowed)</option>
+            <option value="allowed">白名单 (allowed)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="json-input">JSON 对象文本</label>
+        <textarea id="json-input">
+{
+    "mode": "disallowed",
+    "package_name": [
+        "com.baidu.BaiduMap",
+        "com.baidu.carlife",
+        "com.bilibili.app.in",
+        "com.saas.bigdata.agriinfo",
+        "com.tmri.app.main",
+        "com.jingdong.app.mall",
+        "com.coolapk.market",
+        "com.xunmeng.pinduoduo",
+        "com.komoe.kmumamusumegp",
+        "com.taobao.taobao",
+        "com.MobileTicket",
+        "com.netease.cloudmusic",
+        "com.tencent.mm",
+        "com.oasisfeng.nevo.agents.v1.wechat",
+        "com.taobao.idlefish",
+        "com.max.xiaoheihe",
+        "com.mi.earphone",
+        "com.xiaomi.mico",
+        "com.xiaomi.wearable",
+        "com.One.WoodenLetter",
+        "com.timanetworks.android.faw.vw.aftermarket.release",
+        "com.xjcheng.musictageditor",
+        "com.unionpay",
+        "com.eg.android.AlipayGphone",
+        "com.zhaopin.social",
+        "com.ct.client",
+        "com.anydesk.adcontrol.ad1",
+        "com.lrqibazc.apkexport",
+        "com.gstarmc.android",
+        "com.synology.dsdrive",
+        "com.synology.DSaudio",
+        "com.microsoft.emmx",
+        "com.picovr.assistantphone",
+        "ua.com.streamsoft.pingtools",
+        "com.tencent.mobileqq",
+        "com.tplink.ipc",
+        "com.autonavi.minimap"
+    ]
+}
+        </textarea>
+    </div>
+
+    <div class="input-group">
+        <label for="data-input">要批量添加或删除的数据 (每行一个)</label>
+        <textarea id="data-input" placeholder="将包名列表粘贴到此处，每行一个..." rows="5"></textarea>
+    </div>
+
+    <div class="button-container">
+        <button id="add-button">添加数据</button>
+        <button id="delete-multiple-button">删除数据</button>
+        <p id="message-box" class="message"></p>
+    </div>
+
+    <div class="preview-container">
+        <h2>当前 `package_name` 序列元素预览 <span style="font-size:0.8em; color:#888;">（鼠标悬停以删除）</span></h2>
+        <div id="preview-box"></div>
+        <div class="add-single-container">
+            <input type="text" id="add-single-input" placeholder="在此处输入单个包名...">
+            <button id="add-single-button">添加</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const jsonInput = document.getElementById('json-input');
+    const dataInput = document.getElementById('data-input');
+    const previewBox = document.getElementById('preview-box');
+    const messageBox = document.getElementById('message-box');
+    const modeSelect = document.getElementById('mode-select');
+    const addButton = document.getElementById('add-button');
+    const deleteMultipleButton = document.getElementById('delete-multiple-button');
+    const addSingleInput = document.getElementById('add-single-input');
+    const addSingleButton = document.getElementById('add-single-button');
+
+    // 更新预览区域的函数
+    function updatePreview(packageArray) {
+        previewBox.innerHTML = '';
+        if (Array.isArray(packageArray)) {
+            packageArray.forEach(item => {
+                const element = document.createElement('div');
+                element.className = 'preview-item';
+                element.textContent = item;
+                
+                const deleteIcon = document.createElement('div');
+                deleteIcon.className = 'delete-icon';
+                deleteIcon.textContent = '×';
+                deleteIcon.onclick = (event) => {
+                    event.stopPropagation(); // 阻止父元素事件冒泡
+                    deleteItem(item);
+                };
+                element.appendChild(deleteIcon);
+                
+                previewBox.appendChild(element);
+            });
+        }
+    }
+
+    // 从文本框解析JSON并返回对象
+    function getJsonObject() {
+        try {
+            return JSON.parse(jsonInput.value.trim());
+        } catch (e) {
+            return null;
+        }
+    }
+
+    // 更新JSON文本框和预览
+    function updateJsonAndPreview(jsonObject, successMessage = '') {
+        jsonObject.package_name.sort(); // 排序以保持整洁
+        jsonInput.value = JSON.stringify(jsonObject, null, 4);
+        updatePreview(jsonObject.package_name);
+        messageBox.textContent = successMessage;
+        messageBox.style.color = '#28a745';
+        dataInput.value = ''; // 清空批量数据输入框
+        addSingleInput.value = ''; // 清空单个数据输入框
+    }
+
+    // 同步下拉框和JSON文本框
+    function syncMode(source) {
+        const jsonObj = getJsonObject();
+        if (!jsonObj) return;
+
+        if (source === 'select') {
+            // 当下拉框改变时，更新JSON文本
+            jsonObj.mode = modeSelect.value;
+            jsonInput.value = JSON.stringify(jsonObj, null, 4);
+        } else if (source === 'json') {
+            // 当JSON文本改变时，更新下拉框
+            if (jsonObj.mode && (jsonObj.mode === 'allowed' || jsonObj.mode === 'disallowed')) {
+                modeSelect.value = jsonObj.mode;
+            }
+        }
+    }
+
+    // 添加数据的核心函数 (通用)
+    function addData(dataString) {
+        messageBox.textContent = '';
+        const currentJsonObject = getJsonObject();
+
+        if (!currentJsonObject || typeof currentJsonObject !== 'object' || !Array.isArray(currentJsonObject.package_name)) {
+            messageBox.textContent = "JSON 格式错误！请检查并确保它是一个包含 'package_name' 数组的对象。";
+            messageBox.style.color = '#dc3545';
+            return;
+        }
+
+        const packageArray = currentJsonObject.package_name;
+        const newDataString = dataString.trim();
+        if (!newDataString) return;
+
+        const newDataArray = newDataString.split('\n').map(item => item.trim()).filter(item => item !== '');
+        let addedCount = 0;
+        const existingItems = new Set(packageArray);
+
+        newDataArray.forEach(item => {
+            if (!existingItems.has(item)) {
+                packageArray.push(item);
+                existingItems.add(item);
+                addedCount++;
+            }
+        });
+
+        if (addedCount > 0) {
+            updateJsonAndPreview(currentJsonObject, `成功添加了 ${addedCount} 个新项目。`);
+        } else {
+            messageBox.style.color = '#dc3545';
+            messageBox.textContent = "所有输入的数据均已存在于序列中。";
+        }
+    }
+
+    // 删除单个项目的函数
+    function deleteItem(itemName) {
+        messageBox.textContent = '';
+        const currentJsonObject = getJsonObject();
+
+        if (!currentJsonObject || typeof currentJsonObject !== 'object' || !Array.isArray(currentJsonObject.package_name)) {
+            messageBox.textContent = "JSON 格式错误！";
+            messageBox.style.color = '#dc3545';
+            return;
+        }
+
+        const originalLength = currentJsonObject.package_name.length;
+        currentJsonObject.package_name = currentJsonObject.package_name.filter(item => item !== itemName);
+
+        if (currentJsonObject.package_name.length < originalLength) {
+            updateJsonAndPreview(currentJsonObject, `成功删除了 ${itemName}。`);
+        } else {
+            messageBox.textContent = "删除失败，未找到该项目。";
+            messageBox.style.color = '#dc3545';
+        }
+    }
+
+    // 批量删除数据的函数
+    function deleteMultipleData() {
+        messageBox.textContent = '';
+        const currentJsonObject = getJsonObject();
+
+        if (!currentJsonObject || typeof currentJsonObject !== 'object' || !Array.isArray(currentJsonObject.package_name)) {
+            messageBox.textContent = "JSON 格式错误！";
+            messageBox.style.color = '#dc3545';
+            return;
+        }
+
+        const dataToDeleteString = dataInput.value.trim();
+        if (!dataToDeleteString) return;
+
+        const dataToDeleteArray = new Set(dataToDeleteString.split('\n').map(item => item.trim()).filter(item => item !== ''));
+        const originalLength = currentJsonObject.package_name.length;
+        currentJsonObject.package_name = currentJsonObject.package_name.filter(item => !dataToDeleteArray.has(item));
+        const deletedCount = originalLength - currentJsonObject.package_name.length;
+
+        if (deletedCount > 0) {
+            updateJsonAndPreview(currentJsonObject, `成功删除了 ${deletedCount} 个项目。`);
+        } else {
+            messageBox.textContent = "没有找到任何要删除的项目。";
+            messageBox.style.color = '#dc3545';
+        }
+    }
+
+    // === 事件监听器 ===
+
+    // 页面加载时，初始化预览和下拉框
+    document.addEventListener('DOMContentLoaded', () => {
+        const jsonObj = getJsonObject();
+        if (jsonObj && jsonObj.package_name) {
+            updatePreview(jsonObj.package_name);
+            syncMode('json');
+        }
+    });
+
+    // 监听JSON输入框的变动
+    jsonInput.addEventListener('input', () => {
+        const jsonObj = getJsonObject();
+        if (jsonObj && jsonObj.package_name) {
+            updatePreview(jsonObj.package_name);
+            syncMode('json');
+            messageBox.textContent = '';
+        }
+    });
+
+    // 监听模式下拉框的变动
+    modeSelect.addEventListener('change', () => {
+        syncMode('select');
+    });
+
+    // 监听批量添加按钮的点击事件
+    addButton.addEventListener('click', () => {
+        addData(dataInput.value);
+    });
+
+    // 监听批量删除按钮的点击事件
+    deleteMultipleButton.addEventListener('click', deleteMultipleData);
+
+    // 监听单个添加按钮的点击事件
+    addSingleButton.addEventListener('click', () => {
+        addData(addSingleInput.value);
+    });
+
+    // 监听单个添加输入框的回车事件
+    addSingleInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addData(addSingleInput.value);
+        }
+    });
+</script>
+
+</body>
+</html>
